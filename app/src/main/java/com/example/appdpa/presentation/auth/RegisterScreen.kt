@@ -17,10 +17,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.navigation.NavController
 
 
 @Composable
-fun RegisterScreen(){
+fun RegisterScreen(navController: NavController){
     var name by remember { mutableStateOf(value="") }
     var email by remember { mutableStateOf(value="") }
     var password by remember { mutableStateOf(value="") }
@@ -60,7 +61,13 @@ Column(
     )
     //Button for register
     Button(
-        onClick = { /*TODO*/ },
+        onClick = {
+            if(name.isNotBlank()
+                && password.isNotBlank()
+                && password == confirmPassword){
+                navController.navigate("login")
+            }
+        },
         modifier = Modifier.padding(vertical = 8.dp).fillMaxWidth()
     ){
         Text(text = "Registrarse")
